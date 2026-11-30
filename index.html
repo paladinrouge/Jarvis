@@ -8,7 +8,7 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
 <meta name="theme-color" content="#07111f">
 
@@ -18,103 +18,45 @@
 
 *{box-sizing:border-box}
 
-body{
+body{margin:0;background:#07111f;color:#eaf5ff;font-family:-apple-system,Arial,sans-serif}
 
- margin:0;background:#07111f;color:#eaf5ff;
+header{text-align:center;padding:24px;border-bottom:1px solid #18334c}
 
- font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+h1{color:#55d9ff;letter-spacing:7px;margin:8px}
 
- min-height:100vh;
-
-}
-
-header{
-
- padding:25px 20px;text-align:center;
-
- border-bottom:1px solid #18334c;
-
-}
-
-header h1{letter-spacing:7px;color:#55d9ff;margin:8px;font-size:27px}
-
-header p{color:#7d9bb4;font-size:11px;letter-spacing:3px}
+header p,.small{color:#7899b3;font-size:11px;letter-spacing:2px}
 
 main{max-width:520px;margin:auto;padding:20px}
 
-.status{text-align:center;color:#52d9ff;font-size:12px;letter-spacing:2px;margin:15px}
+.status{text-align:center;color:#52d9ff;font-size:12px;margin:15px}
 
-.orb-area{height:245px;display:grid;place-items:center}
+.orb-area{height:220px;display:grid;place-items:center}
 
-.orb{
-
- width:155px;height:155px;border-radius:50%;
-
- border:2px solid #42caff;
-
- background:radial-gradient(circle,#267ca0 0%,#102b49 45%,#07111f 72%);
-
- box-shadow:0 0 25px #1688bb,0 0 65px #12628a;
-
- display:grid;place-items:center;
-
- animation:pulse 3s infinite;
-
-}
+.orb{width:150px;height:150px;border-radius:50%;border:2px solid #42caff;background:radial-gradient(circle,#267ca0,#102b49 50%,#07111f 75%);box-shadow:0 0 30px #1688bb,0 0 65px #12628a;display:grid;place-items:center;animation:pulse 3s infinite}
 
 .orb span{font-size:48px;color:#b8efff}
 
-@keyframes pulse{
+@keyframes pulse{50%{box-shadow:0 0 50px #1688bb,0 0 90px #12628a}}
 
- 50%{box-shadow:0 0 45px #1688bb,0 0 90px #12628a}
+#messages{height:230px;overflow-y:auto;padding:12px;border:1px solid #1c3c55;border-radius:15px;background:#0b1b2b}
 
-}
-
-#messages{
-
- height:230px;overflow-y:auto;padding:12px;
-
- border:1px solid #1c3c55;border-radius:15px;
-
- background:#0b1b2b;
-
-}
-
-.msg{padding:11px 13px;border-radius:12px;margin:9px 0;
-
- font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.msg{padding:11px 13px;border-radius:12px;margin:9px 0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
 
 .jarvis{background:#12344a;color:#c9f3ff}
 
-.user{background:#20334a;color:white;text-align:right}
+.user{background:#20334a;text-align:right}
 
-.controls{text-align:center;margin-top:20px}
+.controls{text-align:center;margin-top:18px}
 
-button{
+button{border:1px solid #3caed7;background:#102e46;color:#dff8ff;padding:13px 18px;border-radius:13px;font-size:14px}
 
- border:1px solid #3caed7;background:#102e46;
-
- color:#dff8ff;padding:14px 20px;border-radius:13px;
-
- font-size:15px;cursor:pointer;
-
-}
-
-#mic{width:85px;height:85px;border-radius:50%;
-
- font-size:30px;background:linear-gradient(145deg,#126b91,#12334e);
-
- box-shadow:0 0 25px #146a91;margin-bottom:12px}
-
-button:active{transform:scale(.97)}
+#mic{width:78px;height:78px;border-radius:50%;font-size:28px;background:linear-gradient(145deg,#126b91,#12334e);box-shadow:0 0 25px #146a91;margin-bottom:12px}
 
 #inputrow{display:flex;gap:8px;margin-top:15px}
 
-input{flex:1;min-width:0;background:#102337;color:white;
+input{flex:1;min-width:0;background:#102337;color:white;border:1px solid #28516b;border-radius:12px;padding:13px;font-size:14px}
 
- border:1px solid #28516b;border-radius:12px;padding:13px;font-size:14px}
-
-.small{color:#7695ad;font-size:11px;text-align:center;margin-top:18px}
+.small{text-align:center;margin-top:18px}
 
 </style>
 
@@ -132,23 +74,13 @@ input{flex:1;min-width:0;background:#102337;color:white;
 
 <main>
 
-<div class="status" id="status">● SYSTÈME INITIALISÉ</div>
+<div class="status" id="status">● SYSTÈMES OPÉRATIONNELS</div>
 
-<div class="orb-area">
-
-<div class="orb"><span>J</span></div>
-
-</div>
+<div class="orb-area"><div class="orb"><span>J</span></div></div>
 
 <div id="messages">
 
-<div class="msg jarvis">
-
-Bonjour. Je suis JARVIS, votre assistant personnel.
-
-Je suis prêt à vous accompagner. Que puis-je faire pour vous ?
-
-</div>
+<div class="msg jarvis">Bonjour Monsieur. Tous les systèmes sont opérationnels. JARVIS est à votre disposition.</div>
 
 </div>
 
@@ -162,13 +94,13 @@ Je suis prêt à vous accompagner. Que puis-je faire pour vous ?
 
 <div id="inputrow">
 
-<input id="question" placeholder="Écrivez à JARVIS..." />
+<input id="question" placeholder="Parlez à JARVIS..." />
 
 <button onclick="send()">Envoyer</button>
 
 </div>
 
-<p class="small">JARVIS AI · VERSION 0.1 · PROTOTYPE</p>
+<p class="small">JARVIS AI · VERSION 1.1</p>
 
 </main>
 
@@ -178,9 +110,33 @@ const messages=document.getElementById("messages");
 
 const statusText=document.getElementById("status");
 
-let lastAnswer="Bonjour. Je suis JARVIS, votre assistant personnel.";
+let lastAnswer="Bonjour Monsieur. Tous les systèmes sont opérationnels.";
 
-let recognition=null;
+let frenchVoice=null;
+
+function loadVoice(){
+
+ const voices=speechSynthesis.getVoices();
+
+ const french=voices.filter(v=>v.lang.toLowerCase().startsWith("fr"));
+
+ frenchVoice=
+
+ french.find(v=>/thomas|henri|paul|male|homme/i.test(v.name))
+
+ || french.find(v=>/premium|enhanced/i.test(v.name))
+
+ || french[0] || null;
+
+}
+
+if("speechSynthesis" in window){
+
+ loadVoice();
+
+ speechSynthesis.onvoiceschanged=loadVoice;
+
+}
 
 function addMessage(text,type){
 
@@ -208,17 +164,23 @@ function speak(text){
 
  speechSynthesis.cancel();
 
+ loadVoice();
+
  const utterance=new SpeechSynthesisUtterance(text);
 
  utterance.lang="fr-FR";
 
- utterance.rate=0.92;
+ utterance.rate=0.88;
 
- const voices=speechSynthesis.getVoices();
+ utterance.pitch=0.78;
 
- const french=voices.find(v=>v.lang.startsWith("fr"));
+ utterance.volume=1;
 
- if(french) utterance.voice=french;
+ if(frenchVoice)utterance.voice=frenchVoice;
+
+ utterance.onstart=()=>statusText.textContent="● JARVIS PARLE";
+
+ utterance.onend=()=>statusText.textContent="● SYSTÈMES OPÉRATIONNELS";
 
  speechSynthesis.speak(utterance);
 
@@ -226,29 +188,29 @@ function speak(text){
 
 function reply(text){
 
- let answer;
-
  const q=text.toLowerCase();
+
+ let answer;
 
  if(q.includes("bonjour")||q.includes("salut")){
 
- answer="Bonjour. JARVIS est opérationnel. Comment puis-je vous aider ?";
+ answer="Bonjour Monsieur. Ravi de vous retrouver. Tous les systèmes sont opérationnels.";
 
  }else if(q.includes("ton nom")||q.includes("qui es-tu")){
 
- answer="Je suis JARVIS, votre assistant personnel intelligent.";
+ answer="Je suis JARVIS, votre assistant personnel. Je suis à votre service.";
 
- }else if(q.includes("heure")){
+ }else if(q.includes("comment vas-tu")){
 
- answer="Pour connaître l'heure exacte, consultez l'horloge de votre iPhone.";
+ answer="Tous mes systèmes fonctionnent normalement, Monsieur. Merci de votre intérêt.";
 
  }else if(q.includes("projet")||q.includes("jeu")){
 
- answer="Parlons de votre projet. Je peux vous aider à organiser vos idées et à construire un plan étape par étape.";
+ answer="Très bien Monsieur. Parlons de votre projet. Nous allons avancer méthodiquement, étape par étape.";
 
  }else{
 
- answer="J'ai bien reçu votre demande. Mon interface est opérationnelle, mais mon intelligence artificielle connectée sera installée dans la prochaine étape.";
+ answer="Demande reçue, Monsieur. Mon interface fonctionne, mais mon intelligence artificielle connectée sera installée lors de notre prochaine évolution.";
 
  }
 
@@ -288,19 +250,19 @@ function listen(){
 
  if(!SpeechRecognition){
 
- statusText.textContent="RECONNAISSANCE VOCALE NON DISPONIBLE";
+ statusText.textContent="MICRO NON DISPONIBLE SUR CE NAVIGATEUR";
 
  return;
 
  }
 
- recognition=new SpeechRecognition();
+ const recognition=new SpeechRecognition();
 
  recognition.lang="fr-FR";
 
  recognition.interimResults=false;
 
- recognition.onstart=()=>statusText.textContent="● J'ÉCOUTE...";
+ recognition.onstart=()=>statusText.textContent="● JE VOUS ÉCOUTE, MONSIEUR";
 
  recognition.onresult=e=>{
 
@@ -312,9 +274,9 @@ function listen(){
 
  };
 
- recognition.onerror=()=>statusText.textContent="● MICRO INDISPONIBLE";
+ recognition.onerror=()=>statusText.textContent="● ERREUR MICROPHONE";
 
- recognition.onend=()=>statusText.textContent="● SYSTÈME INITIALISÉ";
+ recognition.onend=()=>statusText.textContent="● SYSTÈMES OPÉRATIONNELS";
 
  recognition.start();
 
