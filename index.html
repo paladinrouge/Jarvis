@@ -1,295 +1,107 @@
-
-
-<!DOCTYPE html>
-
-<html lang="fr">
-
-<head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>J.A.R.V.I.S</title>
-
-<style>
-
-*{box-sizing:border-box}
-
-body{margin:0;background:#050b18;color:#eaf6ff;font-family:Arial,sans-serif;text-align:center;padding:25px 18px}
-
-h1{letter-spacing:7px;color:#65caff;margin-top:25px}
-
-.orb{width:145px;height:145px;border-radius:50%;margin:35px auto;background:radial-gradient(circle,#b8f1ff 0%,#168bd4 35%,#061b45 72%);box-shadow:0 0 35px #168bd4,0 0 75px #087acb;animation:pulse 3s infinite}
-
-@keyframes pulse{50%{box-shadow:0 0 60px #28baff,0 0 100px #087acb}}
-
-#status{color:#69caff;margin:15px}
-
-#answer{min-height:55px;margin:25px auto;max-width:500px;line-height:1.6}
-
-input,select,button{font-size:16px;border-radius:10px;padding:13px;border:1px solid #247db4;background:#0c1b31;color:white}
-
-input{width:65%;max-width:350px}
-
-button{cursor:pointer;margin:5px;background:#10395b}
-
-button:active{background:#176ba3}
-
-.panel{max-width:500px;margin:25px auto;padding:18px;border:1px solid #1b6593;border-radius:15px;background:#09172a}
-
-.panel h2{color:#65caff}
-
-select{width:100%;margin:10px 0}
-
-label{display:block;text-align:left;margin-top:18px}
-
-input[type=range]{width:100%;margin:12px 0}
-
-.small{color:#9bbbd0;font-size:13px;line-height:1.5}
-
-#settings{display:none}
-
-</style>
-
-</head>
-
-<body>
-
-<h1>J.A.R.V.I.S</h1>
-
-<div class="orb"></div>
-
-<div id="status">SYSTÈMES OPÉRATIONNELS</div>
-
-<div id="answer">Bonjour Monsieur. JARVIS est à votre disposition.</div>
-
-<div>
-
-<input id="message" placeholder="Parlez à JARVIS..." />
-
-<button onclick="sendMessage()">Envoyer</button>
-
-</div>
-
-<div>
-
-<button onclick="listen()">🎙️ Parler</button>
-
-<button onclick="speakAgain()">🔊 Répéter</button>
-
-<button onclick="toggleSettings()">⚙️ Paramètres vocaux</button>
-
-</div>
-
-<div class="panel" id="settings">
-
-<h2>Paramètres vocaux</h2>
-
-<p class="small">Choisissez une voix disponible sur votre iPhone.</p>
-
-<label>Voix</label>
-
-<select id="voiceSelect"></select>
-
-<label>Vitesse : <span id="rateValue">0.88</span></label>
-
-<input id="rate" type="range" min="0.6" max="1.4" step="0.05" value="0.88">
-
-<label>Hauteur : <span id="pitchValue">0.85</span></label>
-
-<input id="pitch" type="range" min="0.5" max="1.5" step="0.05" value="0.85">
-
-<button onclick="testVoice()">▶ Tester cette voix</button>
-
-<button onclick="saveSettings()">Enregistrer mes réglages</button>
-
-<p class="small">Les voix proposées dépendent des voix installées dans iOS. La hauteur et la vitesse modifient le rendu, mais ne créent pas un véritable effet robotique.</p>
-
-</div>
-
-<script>
-
-let voices=[];
-
-let lastText="Bonjour Monsieur. JARVIS est à votre disposition.";
-
-const voiceSelect=document.getElementById("voiceSelect");
-
-const rate=document.getElementById("rate");
-
-const pitch=document.getElementById("pitch");
-
-function loadVoices(){
-
-  voices=speechSynthesis.getVoices();
-
-  const previous=localStorage.getItem("jarvisVoice");
-
-  voiceSelect.innerHTML="";
-
-  const french=voices.filter(v=>v.lang.toLowerCase().startsWith("fr"));
-
-  const available=french.length?french:voices;
-
-  available.forEach((voice)=>{
-
-    const option=document.createElement("option");
-
-    option.value=voices.indexOf(voice);
-
-    option.textContent=voice.name+" ("+voice.lang+")";
-
-    voiceSelect.appendChild(option);
-
-  });
-
-  if(previous!==null && [...voiceSelect.options].some(o=>o.value===previous)){
-
-    voiceSelect.value=previous;
-
-  }
-
-}
-
-if("onvoiceschanged" in speechSynthesis){
-
-  speechSynthesis.onvoiceschanged=loadVoices;
-
-}
-
-loadVoices();
-
-rate.value=localStorage.getItem("jarvisRate")||"0.88";
-
-pitch.value=localStorage.getItem("jarvisPitch")||"0.85";
-
-document.getElementById("rateValue").textContent=rate.value;
-
-document.getElementById("pitchValue").textContent=pitch.value;
-
-rate.oninput=()=>document.getElementById("rateValue").textContent=rate.value;
-
-pitch.oninput=()=>document.getElementById("pitchValue").textContent=pitch.value;
-
-function speak(text){
-
-  lastText=text;
-
-  speechSynthesis.cancel();
-
-  const utterance=new SpeechSynthesisUtterance(text);
-
-  utterance.lang="fr-FR";
-
-  utterance.rate=Number(rate.value);
-
-  utterance.pitch=Number(pitch.value);
-
-  const selected=voices[Number(voiceSelect.value)];
-
-  if(selected) utterance.voice=selected;
-
-  speechSynthesis.speak(utterance);
-
-}
-
-function testVoice(){
-
-  if(!voices.length) loadVoices();
-
-  speak("Bonjour Monsieur. Je suis JARVIS. Tous les systèmes sont opérationnels. Comment puis-je vous aider ?");
-
-}
-
-function saveSettings(){
-
-  localStorage.setItem("jarvisVoice",voiceSelect.value);
-
-  localStorage.setItem("jarvisRate",rate.value);
-
-  localStorage.setItem("jarvisPitch",pitch.value);
-
-  document.getElementById("status").textContent="RÉGLAGES VOCAUX ENREGISTRÉS";
-
-  speak("Vos préférences vocales ont été enregistrées, Monsieur.");
-
-}
-
-function toggleSettings(){
-
-  const panel=document.getElementById("settings");
-
-  panel.style.display=panel.style.display==="block"?"none":"block";
-
-  if(panel.style.display==="block") loadVoices();
-
-}
-
-function speakAgain(){speak(lastText)}
-
-function sendMessage(){
-
-  const input=document.getElementById("message");
-
-  const text=input.value.trim();
-
-  if(!text)return;
-
-  document.getElementById("answer").textContent="Vous : "+text;
-
-  let response="Je vous écoute, Monsieur.";
-
-  if(text.toLowerCase().includes("bonjour")) response="Bonjour Monsieur. Ravi de vous retrouver.";
-
-  else if(text.toLowerCase().includes("qui es-tu")) response="Je suis JARVIS, votre assistant personnel.";
-
-  else if(text.toLowerCase().includes("heure")) response="Je ne peux pas encore consulter l'heure actuelle.";
-
-  document.getElementById("answer").textContent=response;
-
-  speak(response);
-
-  input.value="";
-
-}
-
-function listen(){
-
-  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-
-  if(!Recognition){
-
-    document.getElementById("status").textContent="Reconnaissance vocale non disponible";
-
-    return;
-
-  }
-
-  const recognition=new Recognition();
-
-  recognition.lang="fr-FR";
-
-  recognition.onstart=()=>document.getElementById("status").textContent="JE VOUS ÉCOUTE...";
-
-  recognition.onresult=(event)=>{
-
-    document.getElementById("message").value=event.results[0][0].transcript;
-
-    sendMessage();
-
-  };
-
-  recognition.onerror=()=>document.getElementById("status").textContent="Erreur du microphone";
-
-  recognition.onend=()=>document.getElementById("status").textContent="SYSTÈMES OPÉRATIONNELS";
-
-  recognition.start();
-
-}
-
-</script>
-
-</body>
-
-</html>
+◉ JARVIS
+COMMAND CENTER
+WORKSPACE
+▦Command Center
+◉AI Core
+◇Agents
+▤Tasks
+▦Calendar
+▣Memory
+☷Conversations
+TOOLS
+⌕Knowledge Base
+⚙Tools & Skills
+⚙Settings
+VOICE STATUS♫En attente
+
+● Focus Mode
+SYSTEM STATUS ● OPERATIONAL
+--
+--:--:--
+⚙
+☷
+AI CORE OVERVIEW
+Votre centre de contrôle personnel JARVIS
+SYSTEM STATUS
+AI Core
+● Active
+Memory
+● Local
+Voice
+● Ready
+Agents
+● Interface
+Network
+● Vérification
+JARVIS CORE
+J A R V I S
+AI CORE · 3.0
+PERSONAL ASSISTANT
+LIVE INTELLIGENCE FEED
+
+Interface prête
+JARVIS est initialisé
+
+Module vocal
+Synthèse vocale disponible selon iOS
+
+Mode local
+Réponses de démonstration
+
+Connexion IA
+À configurer ultérieurement
+ACTIVE AGENTS
+
+Assistant Agent
+Interface opérationnelle
+
+Voice Agent
+Synthèse vocale
+
+Memory Agent
+Préférences vocales locales
+MISSION TIMELINE
+
+Initialisation
+Interface chargée
+
+Contrôle vocal
+Prêt à recevoir une commande
+
+Prochaine étape
+Connexion du véritable moteur IA
+QUICK COMMANDS
+✦ Saluer JARVIS
+◉ Présentation
+◷ Heure actuelle
+⚙ Paramètres vocaux
+SYSTEM MONITOR
+OK
+CORE
+OK
+VOICE
+LOCAL
+MEMORY
+MEMORY INSIGHTS
+Préférences vocales
+Enregistrées localement
+Historique
+Non connecté
+Mémoire IA
+À configurer
+AI PROVIDERS
+AI Engine
+Non connecté
+Web Search
+Non connecté
+Speech
+iPhone
+Storage
+Local
+JARVIS RESPONSE
+Bonjour Monsieur. Tous les systèmes sont opérationnels. JARVIS est à votre disposition.
+En attente de votre commande.
+🎙
+
+➤
+J.A.R.V.I.S · PERSONAL COMMAND CENTER · VERSION 3.0
